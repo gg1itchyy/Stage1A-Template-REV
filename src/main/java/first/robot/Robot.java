@@ -17,6 +17,8 @@ import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.config.SparkMaxConfig;
 
+import first.robot.simulation.DrivetrainSim;
+
 /**
  * The methods in this class are called automatically as described in the OpModeRobot documentation.
  * OpMode classes anywhere in the package (or sub-packages) where this class is located are
@@ -35,6 +37,8 @@ public class Robot extends OpModeRobot {
   public final DifferentialDrive drivetrain = new DifferentialDrive(leftLeader::setThrottle, rightLeader::setThrottle);
 
   private final OnboardIMU imu = new OnboardIMU(MountOrientation.FLAT);
+
+  private final DrivetrainSim drivetrainSim = new DrivetrainSim(leftLeader, rightLeader);
 
   /**
    * This function is run when the robot is first started up and should be used for any
@@ -65,5 +69,7 @@ public class Robot extends OpModeRobot {
   }
 
   @Override
-  public void simulationPeriodic() {}
+  public void simulationPeriodic() {
+    drivetrainSim.periodic();
+  }
 }
